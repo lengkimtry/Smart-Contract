@@ -1,0 +1,100 @@
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: contractai
+      POSTGRES_USER: contractai_user
+      POSTGRES_PASSWORD: secure_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U contractai_user -d contractai"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  web:
+    build: .
+    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - .:/app
+      - static_volume:/app/staticfiles
+      - media_volume:/app/media
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=True
+      - DB_HOST=db
+      - DB_NAME=contractai
+      - DB_USER=contractai_user
+      - DB_PASSWORD=secure_password
+      - DB_PORT=5432
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - SECRET_KEY=django-insecure-docker-development-key-change-in-production
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  celery:
+    build: .
+    command: celery -A contractai worker --loglevel=info
+    volumes:
+      - .:/app
+      - media_volume:/app/media
+    environment:
+      - DEBUG=True
+      - DB_HOST=db
+      - DB_NAME=contractai
+      - DB_USER=contractai_user
+      - DB_PASSWORD=secure_password
+      - DB_PORT=5432
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - SECRET_KEY=django-insecure-docker-development-key-change-in-production
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      web:
+        condition: service_started
+
+  celery-beat:
+    build: .
+    command: celery -A contractai beat --loglevel=info --scheduler django_celery_beat.schedulers:DatabaseScheduler
+    volumes:
+      - .:/app
+    environment:
+      - DEBUG=True
+      - DB_HOST=db
+      - DB_NAME=contractai
+      - DB_USER=contractai_user
+      - DB_PASSWORD=secure_password
+      - DB_PORT=5432
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - SECRET_KEY=django-insecure-docker-development-key-change-in-production
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      web:
+        condition: service_started
+
+volumes:
+  postgres_data:
+  static_volume:
+  media_volume:

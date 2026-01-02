@@ -1,0 +1,149 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+static/
+
+# Testing
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+nosetests.xml
+.cache
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.vscode
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git (CRITICAL - don't copy .git folder!)
+.git/
+.gitignore
+.gitattributes
+
+# Documentation (HUGE files - don't need in Docker)
+*.md
+ARCHITECTURE.md
+USE_CASES.md
+TESTING_GUIDE.md
+QUICKSTART.md
+CHANGES_SUMMARY.md
+README.md
+
+# Docker (don't copy Docker files into Docker!)
+Dockerfile
+Dockerfile.*
+docker-compose*.yml
+.dockerignore
+docker-cleanup.sh
+
+# Environment
+.env
+.env.*
+*.env
+
+# Node (if any)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Large AI/ML model files (HUGE - can be 10GB+!)
+*.pkl
+*.h5
+*.model
+*.bin
+*.pt
+*.pth
+chromadb_data/
+.chroma/
+models/
+embeddings/
+
+# Temporary files
+*.tmp
+*.temp
+.temp/
+tmp/
+coverage.xml
+*.cover
+*.log
+.pytest_cache/
+
+# Virtual environments
+venv/
+ENV/
+env/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+
+# Node modules (if any)
+node_modules/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Keep Docker requirements
+!requirements-docker.txt
